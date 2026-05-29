@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Fisio Favorita</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffe6f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+    color: #4a4a4a;
+  }
+  .container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+  }
+  h1 { color: #ff66a3; font-size: 24px; }
+  p { font-size: 18px; line-height: 1.6; }
+  .btn-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 100px;
+    position: relative;
+  }
+  button {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  
+  #btn-no-enojar { background-color: #66ccff; color: white; }
+  #btn-no-enojar:hover { background-color: #33b5e5; }
+  
+  #btn-si-enojar {
+    background-color: #ff4d4d;
+    color: white;
+    position: relative;
+    transition: all 0.2s ease-out;
+  }
+
+  #btn-entrar-vida {
+    background-color: #ff99cc;
+    color: white;
+    margin-top: 25px;
+    font-size: 18px;
+    padding: 15px 30px;
+    box-shadow: 0 4px 15px rgba(255, 153, 204, 0.4);
+    transition: transform 0.3s, background-color 0.3s;
+  }
+  #btn-entrar-vida:hover {
+    background-color: #ff66a3;
+    transform: scale(1.05);
+  }
+  
+  .hidden { display: none !important; }
+  
+  .heart {
+    color: #ff66a3;
+    font-size: 40px;
+    animation: heartbeat 1.5s infinite;
+  }
+  
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div id="pantalla-1" class="container">
+  <div class="heart">❤️‍🩹</div>
+  <h1>Hola, Fer 🥹❤️</h1>
+  <p>Sé que te pasas el día estudiando anatomía, entendiendo cómo sanar el cuerpo y arreglando las contracturas de todos los demás...</p>
+  <p>Pero hoy necesito que apliques un poco de esa paciencia conmigo. Te tengo que decir algo... <strong>¿pero no te vayas a enojar, sí?</strong></p>
+  
+  <div class="btn-container">
+    <button id="btn-no-enojar">No me enojaré 😇</button>
+    <button id="btn-si-enojar">Claro que me voy a enojar 😡</button>
+  </div>
+</div>
+
+<div id="pantalla-final" class="container hidden">
+  <div class="heart">🥺</div>
+  <h1>Lo siento muchísimo...</h1>
+  <p>Fui un tonto y te borré de todas mis redes sociales.</p>
+  <p>Sé que fue un error impulsivo y me arrepiento de verdad. Aunque ya no estés en mi lista de amigos de internet, quiero que sepas que es imposible borrarte de mi corazón (ni de mi sistema nervioso central).</p>
+  <p>Eres la persona más especial para mí, y me duele mucho haber hecho esa tontería.</p>
+  
+  <button id="btn-entrar-vida">¿Me dejarías entrar otra vez en tu vida? Oprímeme</button>
+</div>
+
+<script>
+  const btnNoEnojar = document.getElementById('btn-no-enojar');
+  const btnSiEnojar = document.getElementById('btn-si-enojar');
+  const btnEntrarVida = document.getElementById('btn-entrar-vida');
+  const pantalla1 = document.getElementById('pantalla-1');
+  const pantallaFinal = document.getElementById('pantalla-final');
+  
+  let intentos = 0;
+  const maxIntentos = 77; 
+
+  const animaciones = [
+    'rotate(15deg) scale(0.9)',
+    'rotate(-25deg) scale(1.1)',
+    'skew(15deg, 15deg)',
+    'rotate(180deg)',
+    'scale(0.5)',
+    'rotate(-90deg) scale(1.2)',
+    'translateY(-20px) rotate(10deg)',
+    'translateX(30px) skew(-20deg)'
+  ];
+  btnSiEnojar.addEventListener('mouseenter', function() {
+    intentos++;
+    if (intentos >= maxIntentos) {
+      mostrarMensajeFinal();
+      return;
+    }
+
+    btnSiEnojar.style.position = 'fixed';
+    
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+    const btnWidth = btnSiEnojar.offsetWidth;
+    const btnHeight = btnSiEnojar.offsetHeight;
+    
+    const randomX = Math.floor(Math.random() * (windowWidth - btnWidth));
+    const randomY = Math.floor(Math.random() * (windowHeight - btnHeight));
+    
+    btnSiEnojar.style.left = randomX + 'px';
+    btnSiEnojar.style.top = randomY + 'px';
+    
+    const randomAnim = animaciones[Math.floor(Math.random() * animaciones.length)];
+    btnSiEnojar.style.transform = randomAnim;
+  });
+
+  btnSiEnojar.addEventListener('click', function() {
+    intentos++;
+    if (intentos >= maxIntentos) {
+      mostrarMensajeFinal();
+    }
+  });
+
+  btnNoEnojar.addEventListener('click', mostrarMensajeFinal);
+
+  function mostrarMensajeFinal() {
+    pantalla1.classList.add('hidden');
+    btnSiEnojar.style.display = 'none'; 
+    pantallaFinal.classList.remove('hidden');
+  }
+
+  btnEntrarVida.addEventListener('click', function() {
+    const estaSegura = confirm("¿Estás segura? 💖");
+    
+    if (estaSegura) {
+   
+      alert("¡Solicitudes enviadas mágicamente! 💌 (Se abrirán las pestañas para que me aceptes)");
+      
+
+      window.open("https://www.facebook.com/jonas.guzman.332627?locale=es_LA", "_blank");
+      window.open("https://www.instagram.com/jonas.sk13/?hl=es", "_blank");
+    }
+  });
+</script>
+
+</body>
+</html>
